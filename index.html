@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPAR — Shortest Path Ambulance Routing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Shortest Path Ambulance Routing</h1>
+</header>
+
+<main class="layout">
+  <section class="map-wrap" aria-label="City map">
+    <svg id="map" viewBox="0 0 700 500" role="img" aria-label="Road map with hospitals and an ambulance"></svg>
+  </section>
+
+  <aside class="panel">
+    <div class="block">
+      <h2>How to use</h2>
+      <ol class="steps">
+        <li>Tap a junction to place the ambulance.</li>
+        <li>Tap a road to add traffic, then block it, then clear it.</li>
+        <li>Press Dispatch.</li>
+      </ol>
+    </div>
+
+    <div class="block">
+      <label for="algo">Algorithm</label>
+      <select id="algo">
+        <option value="dijkstra">Dijkstra</option>
+        <option value="astar">A* search</option>
+      </select>
+      <div class="btns">
+        <button id="go" class="main">Dispatch</button>
+        <button id="cmp">Compare</button>
+        <button id="rst">Clear traffic</button>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>Result</h2>
+      <p id="msg" class="msg" aria-live="polite">No route yet.</p>
+      <dl class="stats">
+        <div><dt>Destination</dt><dd id="dest">-</dd></div>
+        <div><dt>Travel time</dt><dd id="time">-</dd></div>
+        <div><dt>Nodes visited</dt><dd id="seen">-</dd></div>
+      </dl>
+      <table id="tbl" class="tbl"></table>
+    </div>
+
+    <div class="block key">
+      <h2>Roads</h2>
+      <ul>
+        <li><i class="sw clear"></i>Clear</li>
+        <li><i class="sw slow"></i>Heavy traffic, three times slower</li>
+        <li><i class="sw shut"></i>Blocked</li>
+        <li><i class="sw path"></i>Ambulance route</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
